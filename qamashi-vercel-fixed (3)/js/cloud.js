@@ -68,6 +68,12 @@
       const rows = unwrap(await c.from(table).select("id,data,created_at").order("created_at", { ascending: false }));
       return rows.map((r) => ({ ...r.data, id: r.id }));
     },
+    // New rows only (used by the public form). Visitors have INSERT rights but no UPDATE rights,
+    // so an upsert would be refused by row-level security.
+    async insertRow(table, id, record) {
+      const c = await getClient();
+      unwrap(await c.from(table).insert({ id, data: record }));
+    },
     async upsertRow(table, id, record) {
       const c = await getClient();
       unwrap(await c.from(table).upsert({ id, data: record }));
