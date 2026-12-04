@@ -22,8 +22,8 @@
       </a>
       <h1 class="login-title">Admin kirish</h1>
       <div class="field">
-        <label for="l-user">E-pochta</label>
-        <input id="l-user" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="l-user">Login</label>
+        <input id="l-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
       </div>
       <div class="field">
         <label for="l-pass">Parol</label>
@@ -56,6 +56,7 @@
         <button type="button" data-view-link="receipt">Chek chiqarish</button>
         <button type="button" data-view-link="districts">Tumanlar</button>
         <button type="button" data-view-link="settings">Tarkib</button>
+        <button type="button" data-view-link="password">Parol</button>
       </nav>
       <div class="side-foot">
         <a href="index.html">← Saytga qaytish</a>
@@ -200,6 +201,20 @@
           <p class="muted">Jamoa va g‘oliblarni dastlabki namunaga qaytaradi. Yuklangan rasmlar o‘chmaydi.</p>
           <button id="reset-content" class="btn btn-ghost" type="button">Namunaga qaytarish</button>
           <p class="status" id="s-status" role="status"></p>
+        </div>
+      </section>
+
+      <section data-view="password" hidden>
+        <h1>Parolni o‘zgartirish</h1>
+        <div class="card">
+          <form id="password-form" class="stack" novalidate>
+            <label for="pw-new">Yangi parol (kamida 6 belgi)</label>
+            <input id="pw-new" type="password" autocomplete="new-password" minlength="6" required>
+            <label for="pw-repeat">Yangi parolni takrorlang</label>
+            <input id="pw-repeat" type="password" autocomplete="new-password" minlength="6" required>
+            <button class="btn btn-red" type="submit">Parolni saqlash</button>
+            <p class="status" id="pw-status" role="status"></p>
+          </form>
         </div>
       </section>
     </main>

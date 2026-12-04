@@ -36,9 +36,14 @@
   const loginForm = $("#login-form");
   const loginError = $("#l-error");
 
+  // Login name "qamashi" maps to the admin account. The password lives only in Supabase Auth.
+  const ADMIN_LOGIN = "qamashi";
+  const ADMIN_EMAIL = "laziz.work09@gmail.com";
+
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = $("#l-user").value.trim();
+    const typed = $("#l-user").value.trim();
+    const email = typed.toLowerCase() === ADMIN_LOGIN ? ADMIN_EMAIL : typed;
     const pass = $("#l-pass").value;
     $("#l-pass").value = "";
     loginError.textContent = "";
@@ -49,6 +54,25 @@
       return;
     }
     await showApp();
+  });
+
+  // Admin changes the password from inside the panel (Supabase Auth)
+  $("#password-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = $("#pw-status");
+    const a = $("#pw-new").value, b = $("#pw-repeat").value;
+    status.className = "status";
+    if (a.length < 6) { status.className = "status error"; status.textContent = "Parol kamida 6 belgidan iborat bo‘lsin."; return; }
+    if (a !== b) { status.className = "status error"; status.textContent = "Parollar bir xil emas."; return; }
+    try {
+      await window.Cloud.changePassword(a);
+      status.className = "status success";
+      status.textContent = "Parol o‘zgartirildi.";
+      e.target.reset();
+    } catch (err) {
+      status.className = "status error";
+      status.textContent = "Parolni o‘zgartirib bo‘lmadi. Qayta urinib ko‘ring.";
+    }
   });
 
   $("#logout").addEventListener("click", async () => {
