@@ -6,7 +6,9 @@
    ========================================================== */
 (() => {
   const SUPABASE_URL = "https://oyjrnrhmgamfidkqfkvb.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_t3vvgQqml4Xxy3gFFRaMNQ_ib2HwO_f";
+  // Public "anon" key (safe in the browser; access is limited by row-level security).
+  // The sb_publishable_ key is not accepted by this supabase-js version (HTTP 401).
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95anJucmhtZ2FtZmlka3Fma3ZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0OTYxODQsImV4cCI6MjExMTA3MjE4NH0.c5--5M-kI5GKjFFqbxiGKakEZHzncN_VuMZ7mcZJcwc";
   const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
   const BUCKET = "media";
 
