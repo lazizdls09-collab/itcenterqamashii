@@ -22,7 +22,7 @@
         paid: false,
         ...payload
       };
-      await window.Cloud.upsertRow(TABLE, record.id, record);
+      await window.Cloud.insertRow(TABLE, record.id, record);
       items.push(record);
       return { mode: "cloud", record };
     },
