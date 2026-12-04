@@ -44,6 +44,10 @@
       const c = await getClient();
       return unwrap(await c.auth.signInWithPassword({ email, password }));
     },
+    async changePassword(newPassword) {
+      const c = await getClient();
+      unwrap(await c.auth.updateUser({ password: newPassword }));
+    },
     async signOut() {
       const c = await getClient();
       await c.auth.signOut();
